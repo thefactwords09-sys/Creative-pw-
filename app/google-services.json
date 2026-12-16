@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "133624864848",
+    "project_id": "pw-dhyan",
+    "storage_bucket": "pw-dhyan.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:133624864848:android:cbc2e22da531ee7a5b7155",
+        "android_client_info": {
+          "package_name": "com.dhyan.pwmod"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUq7tBBkLbZpSn7FWE-2A8XIn9U1kCxuI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
