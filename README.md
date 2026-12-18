@@ -1,0 +1,12 @@
+# CREATIVE PW
+
+Dedicated Study Portal Android Application built by **Tawfeeq Mir**.
+
+### Features
+- Master Security Access with Cloud Sync (Firebase Firestore).
+- 1-Key 1-Device lock system.
+- Custom WebEngine with vertical video view lock.
+- Automated GitHub Actions APK build pipeline.
+
+### Build via GitHub Actions
+Every push to this repository automatically triggers the build workflow and outputs an APK artifact (`CREATIVE-PW-App-Debug`) under the **Actions** tab.
