@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREATIVE PW • Creative PW Cloud Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <style>
+    :root {
+      --bg-dark: #f5efe3;
+      --bg-card: rgba(255, 252, 245, 0.85);
+      --bg-card-elevated: rgba(255, 250, 240, 0.95);
+      --glass-border: rgba(124, 58, 237, 0.18);
+      --glass-border-strong: rgba(124, 58, 237, 0.4);
+      --cyan: #7C3AED;
+      --cyan-glow: rgba(124, 58, 237, 0.28);
+      --emerald: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.28);
+      --crimson: #dc2626;
+      --amber: #d97706;
+      --purple: #7C3AED;
+      --text-main: #2b2416;
+      --text-muted: #6b6050;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(124, 58, 237, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 50% 50%, rgba(217, 119, 6, 0.04) 0%, transparent 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(124, 58, 237, 0.08); }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.35); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+    .glass-panel {
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    header {
+      border-bottom: 1px solid var(--glass-border);
+      background: rgba(6, 10, 19, 0.88);
+      backdrop-filter: blur(22px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 0 18px var(--cyan-glow);
+      border: 1px solid var(--glass-border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1220;
+      color: var(--cyan);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, var(--text-main), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: var(--emerald);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Auth Gate */
+    #auth-gate {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.94) 0%, rgba(5, 8, 15, 0.98) 100%);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.28s ease;
+    }
+
+    .auth-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 34px 28px;
+      text-align: center;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 189, 248, 0.14);
+      background: rgba(15, 23, 42, 0.88);
+    }
+
+    .auth-logo-ring {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      margin: 0 auto 14px;
+      overflow: hidden;
+      box-shadow: 0 0 24px var(--cyan-glow);
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(56, 189, 248, 0.4);
+    }
+
+    .auth-logo-img { width: 100%; height: 100%; object-fit: cover; }
+
+    .auth-field-box {
+      display: flex;
+      align-items: center;
+      background: rgba(10, 15, 29, 0.88);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 0 14px;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .auth-field-box:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan-glow);
+    }
+
+    .auth-input-field {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 15px;
+      padding: 13px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 1px;
+    }
+
+    .auth-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 6px;
+    }
+
+    .auth-submit-btn {
+      width: 100%;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border: none;
+      color: #060a13;
+      box-shadow: 0 4px 20px rgba(56, 189, 248, 0.38);
+      transition: transform 0.2s ease;
+    }
+
+    .auth-submit-btn:hover { transform: translateY(-1px); }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake-anim { animation: shake 0.45s ease-in-out; }
+
+    .pin-input-group {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .pin-digit {
+      width: 42px;
+      height: 48px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--cyan);
+      font-size: 20px;
+      font-weight: 700;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      outline: none;
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .keypad-btn {
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .keypad-btn:hover { background: rgba(56, 189, 248, 0.16); border-color: var(--cyan); }
+
+    /* Container & Tabs */
+    .app-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .metric-card {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--glass-border-strong);
+    }
+
+    .metric-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .metric-val {
+      font-size: 26px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: rgba(30, 41, 59, 0.55); color: var(--text-main); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(14, 165, 233, 0.06));
+      border-color: var(--glass-border-strong);
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
+    }
+
+    .badge-count {
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tab-content { display: none; animation: fadeIn 0.25s ease; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #060a13;
+      font-weight: 700;
+      box-shadow: 0 4px 14px var(--cyan-glow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: var(--text-main);
+    }
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--amber);
+    }
+    .btn-amber:hover { background: var(--amber); color: #060a13; }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: var(--crimson);
+    }
+    .btn-danger:hover { background: var(--crimson); color: #fff; }
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover { border-color: var(--cyan); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(10, 15, 29, 0.78);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.2s ease;
+    }
+    .form-control:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th {
+      background: rgba(15, 23, 42, 0.92);
+      padding: 13px 16px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--glass-border);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.08);
+      vertical-align: middle;
+    }
+    tr:hover td { background: rgba(30, 41, 59, 0.36); }
+
+    .code-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--cyan);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      min-width: 110px;
+      background: rgba(30, 41, 59, 0.85);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    #toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 2000;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--cyan);
+      color: var(--text-main);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .app-container { padding: 14px; }
+      header { padding: 12px 14px; }
+      .table-container table, .table-container thead, .table-container tbody, .table-container tr, .table-container td {
+        display: block;
+        width: 100%;
+      }
+      .table-container thead { display: none; }
+      .table-container tr {
+        margin-bottom: 12px;
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.65);
+        padding: 10px;
+      }
+      .table-container td {
+        border: none;
+        padding: 6px 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ADMIN AUTH GATE -->
+  <div id="auth-gate">
+    <div class="glass-panel auth-box">
+      <div class="auth-logo-ring">
+        <img src="logo.png" alt="CREATIVE PW" class="auth-logo-img"
+          onerror="this.outerHTML='<i class=\'fas fa-shield-halved\' style=\'color:var(--cyan); font-size:30px;\'></i>'" />
+      </div>
+      <h2 style="font-size:22px; font-weight:800; margin-bottom:6px; background: linear-gradient(135deg, var(--text-main), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">CREATIVE PW Console</h2>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">Enter Admin PIN to manage phones, alerts, watch history &amp; broadcasts</p>
+
+      <div class="auth-field-box">
+        <i class="fas fa-lock" style="color:var(--cyan); font-size:14px;"></i>
+        <input type="password" id="master-password-input" class="auth-input-field" placeholder="Enter Admin PIN" autocomplete="current-password" autofocus />
+        <button type="button" class="auth-toggle-btn" onclick="togglePasswordVisibility()" title="Show/Hide PIN">
+          <i class="fas fa-eye" id="pass-eye-icon"></i>
+        </button>
+      </div>
+
+      <button type="button" class="auth-submit-btn" onclick="submitAdminPassword()">
+        <i class="fas fa-unlock-alt"></i> Unlock Console
+      </button>
+
+      <div style="margin-top:14px;">
+        <button type="button" onclick="toggleKeypadDrawer()" style="font-size:12px; color:var(--text-muted); background:none; border:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+          <i class="fas fa-calculator" style="color:var(--cyan);"></i> <span>Touch Keypad</span> <i class="fas fa-chevron-down" id="keypad-chevron"></i>
+        </button>
+      </div>
+
+      <div id="keypad-drawer" style="display:none; margin-top:10px;">
+        <div class="pin-input-group">
+          <input type="password" maxlength="1" class="pin-digit" id="p1" readonly />
+          <input type="password" maxlength="1" class="pin-digit" id="p2" readonly />
+          <input type="password" maxlength="1" class="pin-digit" id="p3" readonly />
+          <input type="password" maxlength="1" class="pin-digit" id="p4" readonly />
+          <input type="password" maxlength="1" class="pin-digit" id="p5" readonly />
+          <input type="password" maxlength="1" class="pin-digit" id="p6" readonly />
+        </div>
+        <div class="keypad-grid">
+          <div class="keypad-btn" onclick="typePin('1')">1</div>
+          <div class="keypad-btn" onclick="typePin('2')">2</div>
+          <div class="keypad-btn" onclick="typePin('3')">3</div>
+          <div class="keypad-btn" onclick="typePin('4')">4</div>
+          <div class="keypad-btn" onclick="typePin('5')">5</div>
+          <div class="keypad-btn" onclick="typePin('6')">6</div>
+          <div class="keypad-btn" onclick="typePin('7')">7</div>
+          <div class="keypad-btn" onclick="typePin('8')">8</div>
+          <div class="keypad-btn" onclick="typePin('9')">9</div>
+          <div class="keypad-btn" style="color:var(--crimson)" onclick="clearPin()"><i class="fas fa-trash-alt"></i></div>
+          <div class="keypad-btn" onclick="typePin('0')">0</div>
+          <div class="keypad-btn" style="color:var(--cyan)" onclick="backspacePin()"><i class="fas fa-backspace"></i></div>
+        </div>
+      </div>
+
+      <p id="auth-error" style="color:var(--crimson); font-size:13px; font-weight:600; margin-top:12px; min-height:18px;"></p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="CREATIVE PW" class="brand-logo"
+        onerror="this.outerHTML='<div class=\'brand-logo\'><i class=\'fas fa-bolt\'></i></div>'" />
+      <div>
+        <div class="brand-title">CREATIVE PW • Cloud Console</div>
+        <div class="brand-subtitle">Creative PW Free Edition • Devices, Notifications, Watch History &amp; Broadcasts</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="status-badge" style="background:rgba(56,189,248,0.12); border-color:rgba(56,189,248,0.32); color:var(--cyan);">
+        <i class="fas fa-sun"></i>
+        <span>Creative PW Only</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="CyberAudio.toggleMute()" title="Toggle Sound">
+        <i class="fas fa-volume-up" id="sound-icon" style="color:var(--cyan);"></i>
+      </button>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        <span>Firestore Live</span>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="lockAdmin()"><i class="fas fa-lock"></i> Lock</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+
+    <!-- FIRESTORE PERMISSION ERROR BANNER -->
+    <div id="permission-error-banner"
+      style="display:none; margin-bottom:20px; padding:16px 18px; background:rgba(239,68,68,0.12); border:1.5px solid var(--crimson); border-radius:14px;">
+      <div style="font-weight:700; font-size:14px; margin-bottom:6px; display:flex; align-items:center; gap:8px;">
+        <i class="fas fa-exclamation-triangle" style="color:var(--crimson);"></i> Firestore Permission Denied
+      </div>
+      <p style="font-size:12.5px; color:#cbd5e1; margin-bottom:10px;">
+        Update Firestore rules on project <b>creativepw-9225f</b> if writes are blocked:
+      </p>
+      <p style="font-size:12px; color:#fca5a5; margin-bottom:10px;">Do not set public read/write rules. Configure Firebase Authentication and admin-only authorization.</p>
+      <div style="display:flex; gap:8px;">
+        <a class="btn btn-secondary btn-sm" href="https://console.firebase.google.com/project/creativepw-9225f/firestore/rules" target="_blank">Open Firestore Rules</a>
+        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('permission-error-banner').style.display='none'"><i class="fas fa-times"></i> Dismiss</button>
+      </div>
+    </div>
+
+    <!-- METRIC CARDS -->
+    <div class="metrics-grid">
+      <div class="glass-panel metric-card">
+        <div class="metric-icon" style="background:rgba(16,185,129,0.15); color:var(--emerald);"><i class="fas fa-signal"></i></div>
+        <div>
+          <div class="metric-val" id="metric-online-count">0</div>
+          <div class="metric-label">Online Phones Now</div>
+        </div>
+      </div>
+      <div class="glass-panel metric-card">
+        <div class="metric-icon" style="background:rgba(56,189,248,0.15); color:var(--cyan);"><i class="fas fa-mobile-screen"></i></div>
+        <div>
+          <div class="metric-val" id="metric-devices-count">0</div>
+          <div class="metric-label">Registered Phones</div>
+        </div>
+      </div>
+      <div class="glass-panel metric-card">
+        <div class="metric-icon" style="background:rgba(168,85,247,0.15); color:var(--purple);"><i class="fas fa-play-circle"></i></div>
+        <div>
+          <div class="metric-val" id="metric-watch-count">0</div>
+          <div class="metric-label">Watch History Logs</div>
+        </div>
+      </div>
+      <div class="glass-panel metric-card">
+        <div class="metric-icon" style="background:rgba(245,158,11,0.15); color:var(--amber);"><i class="fas fa-bell"></i></div>
+        <div>
+          <div class="metric-val" id="metric-notif-count">0</div>
+          <div class="metric-label">Push Alerts Sent</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION TABS -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('devices')"><i class="fas fa-mobile-screen"></i> Live Phones <span class="badge-count" id="badge-devices">0</span></button>
+      <button class="tab-btn" onclick="switchTab('notifications')"><i class="fas fa-paper-plane"></i> Send Push Alerts <span class="badge-count" id="badge-notifs">0</span></button>
+      <button class="tab-btn" onclick="switchTab('watchlogs')"><i class="fas fa-history"></i> Watch History <span class="badge-count" id="badge-watch">0</span></button>
+      <button class="tab-btn" onclick="switchTab('system')"><i class="fas fa-broadcast-tower"></i> Broadcast &amp; Control</button>
+    </div>
+
+    <!-- TAB 1: LIVE PHONES -->
+    <div id="tab-devices" class="tab-content active">
+      <div class="glass-panel" style="padding:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700;"><i class="fas fa-mobile-alt" style="color:var(--cyan); margin-right:8px;"></i> Connected Phones</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Block or pause phones, view live status, and send direct push notifications</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button class="filter-pill active" id="filter-dev-all" onclick="setDeviceFilter('all')">All</button>
+            <button class="filter-pill" id="filter-dev-online" onclick="setDeviceFilter('online')">Online</button>
+            <button class="filter-pill" id="filter-dev-blocked" onclick="setDeviceFilter('blocked')">Blocked</button>
+            <input type="text" id="search-devices" class="form-control" style="max-width:250px;" placeholder="Search model or device ID..." oninput="renderDevicesTable()" />
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Phone Model / ID</th>
+                <th>Role / App</th>
+                <th>Currently Watching</th>
+                <th>Last Active</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="devices-table-body">
+              <tr>
+                <td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);"><i class="fas fa-spinner fa-spin" style="margin-right:8px;"></i> Loading phones...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SEND PUSH NOTIFICATIONS -->
+    <div id="tab-notifications" class="tab-content">
+      <div class="action-grid">
+        <div class="glass-panel" style="padding:24px;">
+          <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class="fas fa-paper-plane" style="color:var(--cyan); margin-right:8px;"></i> Send Push Notification</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:18px;">Deliver instant notifications to all phones or a specific device</p>
+
+          <div style="margin-bottom:14px;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:6px;">TARGET AUDIENCE</label>
+            <select id="notif-target-type" class="form-control" onchange="handleTargetTypeChange()">
+              <option value="ALL">🌐 Broadcast to ALL Phones</option>
+              <option value="DEVICE">📱 Specific Phone (Device ID)</option>
+            </select>
+          </div>
+
+          <div id="notif-target-value-group" style="margin-bottom:14px; display:none;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:6px;">SELECT TARGET PHONE</label>
+            <div id="notif-target-dynamic-container">
+              <input type="text" id="notif-target-value" class="form-control" placeholder="Enter Device ID..." />
+            </div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:6px;">NOTIFICATION TITLE</label>
+            <input type="text" id="notif-title" class="form-control" value="🔥 Study Alert • StudyParcham" oninput="updateNotifPreview()" />
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:6px;">MESSAGE</label>
+            <textarea id="notif-message" class="form-control" rows="3" placeholder="Type notification message..." oninput="updateNotifPreview()"></textarea>
+          </div>
+
+          <div style="margin-bottom:16px;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:6px;">QUICK PRESETS</label>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <button class="btn btn-secondary btn-sm" onclick="setNotifPreset('New lecture & notes uploaded on StudyParcham! 📚')">New Lecture 📚</button>
+              <button class="btn btn-secondary btn-sm" onclick="setNotifPreset('Stay focused! Complete today’s target & DPP! 🎯')">Study Target 🎯</button>
+              <button class="btn btn-secondary btn-sm" onclick="setNotifPreset('Revision time! Open your saved notes & practice. ⚡')">Revision ⚡</button>
+            </div>
+          </div>
+
+          <!-- Live Phone Preview -->
+          <div style="margin-bottom:16px; padding:14px; border-radius:14px; background:rgba(6,10,19,0.9); border:1px solid rgba(56,189,248,0.3);">
+            <div style="font-size:10.5px; font-weight:700; color:var(--cyan); margin-bottom:8px; display:flex; justify-content:space-between;">
+              <span><i class="fas fa-mobile-screen-button"></i> LIVE PHONE PREVIEW</span>
+              <span id="preview-target-badge" class="code-chip" style="font-size:10px; padding:1px 6px;">🌐 ALL</span>
+            </div>
+            <div style="display:flex; align-items:flex-start; gap:10px;">
+              <div style="width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg,#0284c7,#38bdf8); display:flex; align-items:center; justify-content:center; color:#060a13; font-weight:800; font-size:12px; flex-shrink:0;">PW</div>
+              <div style="min-width:0; flex:1;">
+                <div id="preview-title" style="font-size:13px; font-weight:700; color:var(--text-main);">🔥 Study Alert • StudyParcham</div>
+                <div id="preview-message" style="font-size:12px; color:#cbd5e1; margin-top:2px; word-break:break-word;">Type notification message...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Burst Mode -->
+          <div style="margin-bottom:18px; padding:12px 14px; border-radius:12px; background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.32);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label style="font-size:13px; font-weight:700; color:var(--amber); cursor:pointer; display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" id="notif-burst-mode" style="accent-color:var(--amber); width:16px; height:16px;" onchange="toggleBurstCountVisibility()" />
+                ⚡ Burst Alert Mode
+              </label>
+              <select id="notif-burst-count" class="form-control" style="width:auto; padding:5px 10px; font-size:12px; display:none;">
+                <option value="3">3x Alerts</option>
+                <option value="5" selected>5x Alerts</option>
+                <option value="10">10x Alerts</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="sendNotificationFromWeb()">
+            <i class="fas fa-paper-plane"></i> Send Push Notification
+          </button>
+        </div>
+
+        <!-- Notification Stream -->
+        <div class="glass-panel" style="padding:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:18px; font-weight:700;"><i class="fas fa-list-check" style="color:var(--emerald); margin-right:8px;"></i> Sent Notifications</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Recent push alerts dispatched to phones</p>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="clearOldNotifications()"><i class="fas fa-trash-alt"></i> Clear</button>
+          </div>
+          <div id="notifications-stream-list" style="display:flex; flex-direction:column; gap:10px; max-height:480px; overflow-y:auto; padding-right:4px;">
+            <div style="text-align:center; padding:30px; color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Loading stream...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: WATCH HISTORY -->
+    <div id="tab-watchlogs" class="tab-content">
+      <div class="glass-panel" style="padding:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h3 style="font-size:18px; font-weight:700;"><i class="fas fa-video" style="color:var(--purple); margin-right:8px;"></i> Lecture Watch History</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Saved lecture titles, subjects, progress percentages, and timestamps</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="search-watch" class="form-control" style="max-width:250px;" placeholder="Search lecture, subject, or phone..." oninput="renderWatchLogsTable()" />
+            <button class="btn btn-danger btn-sm" onclick="clearAllWatchLogs()"><i class="fas fa-trash-alt"></i> Clear History</button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Lecture &amp; Subject</th>
+                <th>Phone</th>
+                <th>Progress &amp; Duration</th>
+              </tr>
+            </thead>
+            <tbody id="watch-table-body">
+              <tr>
+                <td colspan="4" style="text-align:center; padding:30px; color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Loading watch history...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BROADCAST & CONTROL -->
+    <div id="tab-system" class="tab-content">
+      <div class="action-grid">
+
+        <!-- Live Broadcast Announcement -->
+        <div class="glass-panel" style="padding:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:18px; font-weight:700;"><i class="fas fa-bullhorn" style="color:var(--amber); margin-right:8px;"></i> Live Broadcast</h3>
+            <span id="broadcast-status-badge" class="status-badge" style="font-size:11px;">Idle</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Publish a live announcement record and push it to all phones</p>
+
+          <div style="margin-bottom:14px;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:6px;">BROADCAST MESSAGE</label>
+            <textarea id="broadcast-input" class="form-control" rows="3" placeholder="e.g. New batch notes &amp; lectures added on StudyParcham!"></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="publishAnnouncementFromWeb()"><i class="fas fa-broadcast-tower"></i> Broadcast Live</button>
+            <button class="btn btn-danger btn-sm" onclick="clearAnnouncementFromWeb()"><i class="fas fa-times"></i> Clear</button>
+          </div>
+        </div>
+
+        <!-- Global Pause / Maintenance -->
+        <div class="glass-panel" style="padding:24px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="font-size:18px; font-weight:700;"><i class="fas fa-pause-circle" style="color:var(--crimson); margin-right:8px;"></i> Pause All Student Phones</h3>
+            <span id="maintenance-status-badge" class="status-badge" style="font-size:11px;">Active</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Temporarily pause app access for non-admin phones with a custom notice</p>
+
+          <div style="margin-bottom:14px;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:6px;">PAUSE / MAINTENANCE MESSAGE</label>
+            <input type="text" id="maintenance-msg-input" class="form-control" value="App is currently paused by Admin. Please check back shortly." />
+          </div>
+
+          <button id="btn-toggle-maintenance" class="btn btn-danger" onclick="toggleMaintenanceFromWeb()">
+            <i class="fas fa-pause"></i> Pause All Phones
+          </button>
+        </div>
+
+        <!-- Cloud Admin PIN Settings -->
+        <div class="glass-panel" style="padding:24px;">
+          <h3 style="font-size:18px; font-weight:700; margin-bottom:4px;"><i class="fas fa-key" style="color:var(--purple); margin-right:8px;"></i> Cloud Admin PIN</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-bottom:14px;">Update the shared Admin PIN synced across this console and the in-app Control menu</p>
+
+          <div style="display:flex; gap:10px; max-width:460px; flex-wrap:wrap;">
+            <input type="password" id="new-master-pass" class="form-control" placeholder="New Admin PIN (min 4 chars)" style="flex:1; min-width:200px;" />
+            <button class="btn btn-primary" onclick="pushNewMasterPassword()"><i class="fas fa-save"></i> Update Cloud PIN</button>
+          </div>
+        </div>
+
+        <!-- Global App Update -->
+        <div class="glass-panel" style="padding:24px; grid-column: 1 / -1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:18px; font-weight:700;"><i class="fas fa-cloud-arrow-down" style="color:var(--cyan); margin-right:8px;"></i> Global App Update</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Push an app update prompt to all phones and sync with latest GitHub Release</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="fetchLatestGitHubRelease()"><i class="fas fa-sync-alt"></i> Check GitHub Release</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:12px;">
+            <div>
+              <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">VERSION CODE</label>
+              <input type="number" id="upd-code" class="form-control" value="70" />
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">VERSION NAME</label>
+              <input type="text" id="upd-name" class="form-control" value="1.0.70" />
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">APK DOWNLOAD URL</label>
+              <input type="text" id="upd-url" class="form-control" value="https://github.com/thefactwords09-sys/Creative-pw-/releases/latest/download/CREATIVE-PW.apk" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label style="font-size:11px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:4px;">RELEASE NOTES</label>
+            <textarea id="upd-notes" class="form-control" rows="2" placeholder="• Fixed video player & password gate&#10;• Faster performance on lower-spec Android&#10;• Optional Liquid Glass Player & UI Themes"></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; color:var(--crimson); font-weight:600;">
+              <input type="checkbox" id="upd-force" style="width:16px; height:16px; accent-color:var(--crimson);" />
+              Mandatory Global Update
+            </label>
+            <button class="btn btn-primary" onclick="publishGlobalUpdateFromWeb()"><i class="fas fa-rocket"></i> Put Global Update Live</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-msg"><i class="fas fa-info-circle" style="color:var(--cyan)"></i> <span id="toast-text">Notice</span></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      onSnapshot,
+      setDoc,
+      deleteDoc,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCR0xVDZVd16NmkvRT5ioegRtJgqAFnRJ8",
+      authDomain: "creativepw-9225f.firebaseapp.com",
+      databaseURL: "https://creativepw-9225f-default-rtdb.firebaseio.com",
+      projectId: "creativepw-9225f",
+      storageBucket: "creativepw-9225f.firebasestorage.app",
+      messagingSenderId: "999874056436",
+      appId: "1:999874056436:web:d831336b4ad04cf9dc0ea1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const CyberAudio = (() => {
+      let ctx = null;
+      let muted = localStorage.getItem('pw_admin_muted') === 'true';
+      function getCtx() {
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function updateIcon() {
+        const el = document.getElementById('sound-icon');
+        if (el) {
+          el.className = muted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+          el.style.color = muted ? 'var(--crimson)' : 'var(--cyan)';
+        }
+      }
+      setTimeout(updateIcon, 100);
+      return {
+        toggleMute: () => {
+          muted = !muted;
+          localStorage.setItem('pw_admin_muted', muted);
+          updateIcon();
+          showToast(muted ? 'Sound muted' : 'Sound enabled');
+        },
+        playTone: (freq = 640) => {
+          if (muted) return;
+          try {
+            const ac = getCtx();
+            if (!ac) return;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, ac.currentTime);
+            gain.gain.setValueAtTime(0.06, ac.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start();
+            osc.stop(ac.currentTime + 0.09);
+          } catch (_) {}
+        }
+      };
+    })();
+    window.CyberAudio = CyberAudio;
+
+    let cloudAdminPin = "sufu6586";
+    let enteredPin = "";
+    let userSessions = [];
+    let watchLogs = [];
+    let pushNotifications = [];
+    let maintenanceActive = false;
+    let deviceFilter = 'all';
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      const text = document.getElementById('toast-text');
+      if (toast && text) {
+        text.innerText = msg;
+        toast.style.display = 'flex';
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3200);
+      }
+    }
+    window.showToast = showToast;
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '--';
+      return new Date(ts).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDurationSecs(sec) {
+      if (!sec || isNaN(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    // Auth & Keypad
+    function updatePinUI() {
+      for (let i = 1; i <= 6; i++) {
+        const el = document.getElementById(`p${i}`);
+        if (el) el.value = enteredPin[i - 1] ? '•' : '';
+      }
+    }
+    window.typePin = (d) => {
+      CyberAudio.playTone(760);
+      enteredPin += d;
+      const f = document.getElementById('master-password-input');
+      if (f) f.value = enteredPin;
+      updatePinUI();
+      if (enteredPin.length === 6) submitAdminPassword();
+    };
+    window.backspacePin = () => {
+      enteredPin = enteredPin.slice(0, -1);
+      const f = document.getElementById('master-password-input');
+      if (f) f.value = enteredPin;
+      updatePinUI();
+    };
+    window.clearPin = () => {
+      enteredPin = '';
+      const f = document.getElementById('master-password-input');
+      if (f) f.value = '';
+      updatePinUI();
+    };
+    window.togglePasswordVisibility = () => {
+      const f = document.getElementById('master-password-input');
+      const i = document.getElementById('pass-eye-icon');
+      if (!f || !i) return;
+      f.type = f.type === 'password' ? 'text' : 'password';
+      i.className = f.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+    };
+    window.toggleKeypadDrawer = () => {
+      const d = document.getElementById('keypad-drawer');
+      const c = document.getElementById('keypad-chevron');
+      if (!d) return;
+      const open = d.style.display === 'none';
+      d.style.display = open ? 'block' : 'none';
+      if (c) c.className = open ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+    };
+
+    function submitAdminPassword() {
+      const val = document.getElementById('master-password-input')?.value?.trim() || enteredPin;
+      const customPin = localStorage.getItem('pw_admin_custom_pin');
+      if (val === "sufu6586" || (cloudAdminPin && cloudAdminPin !== "240411" && val === cloudAdminPin) || (customPin && customPin !== '240411' && val === customPin)) {
+        CyberAudio.playTone(960);
+        sessionStorage.setItem('pw_admin_authenticated', 'true');
+        const gate = document.getElementById('auth-gate');
+        if (gate) {
+          gate.style.opacity = '0';
+          setTimeout(() => { gate.style.display = 'none'; }, 260);
+        }
+        startFirestoreListeners();
+      } else {
+        CyberAudio.playTone(220);
+        const err = document.getElementById('auth-error');
+        if (err) err.innerText = 'Incorrect Admin PIN';
+        const box = document.querySelector('.auth-box');
+        if (box) {
+          box.classList.add('shake-anim');
+          setTimeout(() => box.classList.remove('shake-anim'), 450);
+        }
+      }
+    }
+    window.submitAdminPassword = submitAdminPassword;
+
+    window.lockAdmin = () => {
+      sessionStorage.removeItem('pw_admin_authenticated');
+      window.clearPin();
+      const gate = document.getElementById('auth-gate');
+      if (gate) {
+        gate.style.display = 'flex';
+        gate.style.opacity = '1';
+      }
+    };
+
+    window.switchTab = (tabId) => {
+      CyberAudio.playTone(640);
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      const btn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick')?.includes(`'${tabId}'`));
+      if (btn) btn.classList.add('active');
+      document.getElementById(`tab-${tabId}`)?.classList.add('active');
+    };
+
+    function handleFirestoreError(actionName, err) {
+      if (err?.code === 'permission-denied' || String(err?.message || '').includes('permission')) {
+        const b = document.getElementById('permission-error-banner');
+        if (b) b.style.display = 'block';
+      }
+      showToast(`${actionName} error: ${err?.message || err}`);
+    }
+
+    window.copyFirestoreRule = () => {
+      showToast('Use Firebase Authentication with admin-only rules; public read/write is unsafe.');
+    };
+
+    // Firestore Listeners
+    let started = false;
+    function startFirestoreListeners() {
+      if (started) return;
+      started = true;
+
+      onSnapshot(doc(db, 'system_config', 'admin_auth'), snap => {
+        if (snap.exists() && snap.data().pin) cloudAdminPin = snap.data().pin;
+      }, () => {});
+
+      onSnapshot(collection(db, 'user_sessions'), snap => {
+        userSessions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        userSessions.sort((a, b) => (b.lastActiveTime || 0) - (a.lastActiveTime || 0));
+        const onlineCount = userSessions.filter(isSessionOnline).length;
+        document.getElementById('metric-online-count').innerText = onlineCount;
+        document.getElementById('metric-devices-count').innerText = userSessions.length;
+        document.getElementById('badge-devices').innerText = userSessions.length;
+        renderDevicesTable();
+        updateTargetDeviceDropdown();
+      }, err => handleFirestoreError("Devices Sync", err));
+
+      onSnapshot(collection(db, 'watch_logs'), snap => {
+        watchLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        watchLogs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        document.getElementById('metric-watch-count').innerText = watchLogs.length;
+        document.getElementById('badge-watch').innerText = watchLogs.length;
+        renderWatchLogsTable();
+      }, err => handleFirestoreError("Watch Logs", err));
+
+      onSnapshot(collection(db, 'push_notifications'), snap => {
+        pushNotifications = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        pushNotifications.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+        document.getElementById('metric-notif-count').innerText = pushNotifications.length;
+        document.getElementById('badge-notifs').innerText = pushNotifications.length;
+        renderNotificationsStream();
+      }, err => handleFirestoreError("Push Notifications", err));
+
+      onSnapshot(doc(db, 'system_config', 'maintenance_mode'), snap => {
+        const data = snap.exists() ? snap.data() : { isActive: false };
+        maintenanceActive = !!data.isActive;
+        const badge = document.getElementById('maintenance-status-badge');
+        const btn = document.getElementById('btn-toggle-maintenance');
+        const msgEl = document.getElementById('maintenance-msg-input');
+        if (data.message && msgEl && !msgEl.matches(':focus')) msgEl.value = data.message;
+        if (badge && btn) {
+          if (maintenanceActive) {
+            badge.innerText = 'Paused';
+            badge.style.color = 'var(--crimson)';
+            badge.style.borderColor = 'var(--crimson)';
+            badge.style.background = 'rgba(239,68,68,0.14)';
+            btn.innerHTML = '<i class="fas fa-play"></i> Resume All Phones';
+            btn.className = 'btn btn-emerald';
+          } else {
+            badge.innerText = 'Open & Free';
+            badge.style.color = 'var(--emerald)';
+            badge.style.borderColor = 'rgba(16,185,129,0.32)';
+            badge.style.background = 'rgba(16,185,129,0.12)';
+            btn.innerHTML = '<i class="fas fa-pause"></i> Pause All Phones';
+            btn.className = 'btn btn-danger';
+          }
+        }
+      }, () => {});
+
+      onSnapshot(doc(db, 'announcements', 'latest_announcement'), snap => {
+        const b = document.getElementById('broadcast-status-badge');
+        if (!b) return;
+        if (snap.exists() && snap.data().isActive && snap.data().message) {
+          b.innerText = 'Live';
+          b.style.color = 'var(--amber)';
+          b.style.borderColor = 'var(--amber)';
+          b.style.background = 'rgba(245,158,11,0.14)';
+        } else {
+          b.innerText = 'Idle';
+          b.style.color = 'var(--text-muted)';
+          b.style.borderColor = 'var(--glass-border)';
+          b.style.background = 'rgba(30,41,59,0.5)';
+        }
+      }, () => {});
+    }
+
+    function isSessionOnline(s) {
+      const lastPing = Math.max(s.lastHeartbeat || 0, s.lastActiveTime || 0);
+      return s.isOnline !== false && lastPing > 0 && (Date.now() - lastPing) < 60000;
+    }
+
+    window.setDeviceFilter = (mode) => {
+      deviceFilter = mode;
+      ['all', 'online', 'blocked'].forEach(m => {
+        document.getElementById(`filter-dev-${m}`)?.classList.toggle('active', m === mode);
+      });
+      renderDevicesTable();
+    };
+
+    function renderDevicesTable() {
+      const q = (document.getElementById('search-devices')?.value || '').toLowerCase();
+      const tbody = document.getElementById('devices-table-body');
+      if (!tbody) return;
+
+      const filtered = userSessions.filter(s => {
+        const matchesSearch = !q ||
+          (s.deviceModel || '').toLowerCase().includes(q) ||
+          (s.deviceId || '').toLowerCase().includes(q) ||
+          (s.currentLecture || '').toLowerCase().includes(q);
+        if (!matchesSearch) return false;
+        if (deviceFilter === 'online') return isSessionOnline(s);
+        if (deviceFilter === 'blocked') return !!s.isRevoked || (s.suspendedUntil || 0) > Date.now();
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:30px; color:var(--text-muted);">No phones found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(s => {
+        const online = isSessionOnline(s);
+        const blocked = !!s.isRevoked;
+        const paused = (s.suspendedUntil || 0) > Date.now();
+        const statusLabel = blocked ? 'Blocked' : paused ? 'Paused (5m)' : online ? 'Online' : 'Offline';
+        const statusColor = blocked ? 'var(--crimson)' : paused ? 'var(--amber)' : online ? 'var(--emerald)' : 'var(--text-muted)';
+        const lecture = s.currentLecture && s.currentLecture !== 'null' ? s.currentLecture : 'StudyParcham';
+        const progress = Math.min(100, Math.max(0, s.currentProgressPercent || 0));
+
+        return `
+          <tr>
+            <td>
+              <span class="status-badge" style="color:${statusColor}; border-color:${statusColor}; background:rgba(15,23,42,0.7);">
+                <span class="status-dot" style="background:${statusColor}; box-shadow:none; ${online && !blocked ? '' : 'animation:none;'}"></span>
+                ${statusLabel}
+              </span>
+            </td>
+            <td>
+              <div style="font-weight:700; color:var(--text-main);">${escapeHtml(s.deviceModel || 'Android Phone')}</div>
+              <div style="font-size:11px; font-family:'JetBrains Mono',monospace; color:var(--text-muted);">${escapeHtml(s.deviceId || '')}</div>
+            </td>
+            <td>
+              <span class="code-chip">${s.isPermanentAdmin ? 'Admin' : 'Free User'}</span>
+              <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">${escapeHtml(s.androidVersion || '')} • v${escapeHtml(s.appVersion || '1.0')}</div>
+            </td>
+            <td style="min-width:190px;">
+              <div style="font-size:12.5px; font-weight:600; color:${progress > 0 ? 'var(--cyan)' : 'var(--text-muted)'};">${escapeHtml(lecture)}</div>
+              ${progress > 0 ? `<div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${progress}%"></div></div>` : ''}
+            </td>
+            <td style="font-size:12px; color:var(--text-muted); white-space:nowrap;">${formatDate(s.lastActiveTime || s.loginTime)}</td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn ${blocked ? 'btn-emerald' : 'btn-danger'} btn-sm" onclick="toggleBlockPhone('${escapeHtml(s.deviceId)}', ${!blocked})">
+                  <i class="fas ${blocked ? 'fa-unlock' : 'fa-ban'}"></i> ${blocked ? 'Unblock' : 'Block'}
+                </button>
+                <button class="btn btn-amber btn-sm" onclick="suspendDevice('${escapeHtml(s.deviceId)}', 5)" title="5-Min Pause">
+                  <i class="fas fa-clock"></i> 5m
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="promptDirectAlert('${escapeHtml(s.deviceId)}', '${escapeHtml(s.deviceModel || 'Phone')}')" title="Send Push Notification">
+                  <i class="fas fa-bell"></i>
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="deleteDeviceSession('${escapeHtml(s.deviceId)}')" title="Remove record">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    window.renderDevicesTable = renderDevicesTable;
+
+    window.toggleBlockPhone = (deviceId, block) => {
+      setDoc(doc(db, 'user_sessions', deviceId), { isRevoked: block, suspendedUntil: 0 }, { merge: true })
+        .then(() => showToast(block ? 'Phone blocked' : 'Phone unblocked'))
+        .catch(err => handleFirestoreError("Block Phone", err));
+    };
+
+    window.suspendDevice = (deviceId, mins = 5) => {
+      setDoc(doc(db, 'user_sessions', deviceId), { suspendedUntil: Date.now() + mins * 60000, isRevoked: false }, { merge: true })
+        .then(() => showToast(`Phone paused for ${mins} min`))
+        .catch(err => handleFirestoreError("Pause Phone", err));
+    };
+
+    window.deleteDeviceSession = (deviceId) => {
+      if (!confirm(`Remove phone record ${deviceId}?`)) return;
+      deleteDoc(doc(db, 'user_sessions', deviceId))
+        .then(() => showToast('Phone record removed'))
+        .catch(err => handleFirestoreError("Delete Phone", err));
+    };
+
+    // Notifications
+    function updateTargetDeviceDropdown() {
+      const container = document.getElementById('notif-target-dynamic-container');
+      const type = document.getElementById('notif-target-type')?.value;
+      if (!container || type !== 'DEVICE') return;
+      const opts = userSessions.map(s => `<option value="${escapeHtml(s.deviceId)}">${escapeHtml(s.deviceModel || 'Phone')} (${escapeHtml((s.deviceId || '').slice(0, 10))})</option>`).join('');
+      container.innerHTML = `<select id="notif-target-value" class="form-control">${opts || '<option value="">No phones found</option>'}</select>`;
+    }
+
+    window.handleTargetTypeChange = () => {
+      const type = document.getElementById('notif-target-type').value;
+      const group = document.getElementById('notif-target-value-group');
+      if (type === 'ALL') {
+        group.style.display = 'none';
+      } else {
+        group.style.display = 'block';
+        updateTargetDeviceDropdown();
+      }
+      updateNotifPreview();
+    };
+
+    window.updateNotifPreview = () => {
+      const title = document.getElementById('notif-title')?.value || 'StudyParcham';
+      const msg = document.getElementById('notif-message')?.value || 'Type notification message...';
+      const t = document.getElementById('notif-target-type')?.value || 'ALL';
+      document.getElementById('preview-title').innerText = title;
+      document.getElementById('preview-message').innerText = msg;
+      document.getElementById('preview-target-badge').innerText = t === 'ALL' ? '🌐 ALL' : '📱 DEVICE';
+    };
+
+    window.setNotifPreset = (txt) => {
+      const m = document.getElementById('notif-message');
+      if (m) { m.value = txt; updateNotifPreview(); }
+    };
+
+    window.toggleBurstCountVisibility = () => {
+      const checked = document.getElementById('notif-burst-mode')?.checked;
+      const sel = document.getElementById('notif-burst-count');
+      if (sel) sel.style.display = checked ? 'block' : 'none';
+    };
+
+    window.promptDirectAlert = (deviceId, model) => {
+      switchTab('notifications');
+      document.getElementById('notif-target-type').value = 'DEVICE';
+      handleTargetTypeChange();
+      const valEl = document.getElementById('notif-target-value');
+      if (valEl) valEl.value = deviceId;
+      showToast(`Target set to ${model}`);
+    };
+
+    window.sendNotificationFromWeb = async () => {
+      const title = document.getElementById('notif-title')?.value?.trim() || 'CREATIVE PW';
+      const message = document.getElementById('notif-message')?.value?.trim();
+      const targetType = document.getElementById('notif-target-type')?.value || 'ALL';
+      const targetValue = targetType === 'ALL' ? 'ALL' : (document.getElementById('notif-target-value')?.value?.trim() || '');
+      if (!message) { showToast('Enter a notification message'); return; }
+      if (targetType !== 'ALL' && !targetValue) { showToast('Select or enter a valid target'); return; }
+
+      const isBurst = document.getElementById('notif-burst-mode')?.checked || false;
+      const burstCount = isBurst ? Math.min(5, Math.max(1, parseInt(document.getElementById('notif-burst-count')?.value, 10) || 5)) : 1;
+      try {
+        const itemRef = doc(collection(db, 'push_notifications'));
+        const item = { id:itemRef.id, title, message, targetType, targetValue, author:'Admin Web', timestamp:Date.now(), isActive:true, isBurst, burstCount };
+        let targets = [];
+        if (targetType === 'DEVICE') {
+          targets = [{ deviceId: targetValue }];
+        } else if (targetType === 'PASSKEY') {
+          targets = (userSessions || []).filter(s => s.deviceId && String(s.passkey || '').trim().toLowerCase() === targetValue.toLowerCase());
+          if (!targets.length) { showToast('No registered device found for this passkey'); return; }
+        } else {
+          targets = (userSessions || []).filter(s => s.deviceId);
+        }
+        for (let i=0; i<targets.length; i+=400) {
+          const batch = writeBatch(db);
+          targets.slice(i,i+400).forEach(session => batch.set(doc(db,'user_sessions',session.deviceId), { pendingAlert:item }, { merge:true }));
+          await batch.commit();
+        }
+        await setDoc(itemRef, item);
+        CyberAudio.playTone(880);
+        document.getElementById('notif-message').value = '';
+        updateNotifPreview();
+        showToast(`Notification dispatched to ${targets.length} device(s)`);
+      } catch (err) { handleFirestoreError('Send Notification', err); }
+    };
+
+    function renderNotificationsStream() {
+      const el = document.getElementById('notifications-stream-list');
+      if (!el) return;
+      if (pushNotifications.length === 0) {
+        el.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted);">No push notifications sent yet.</div>`;
+        return;
+      }
+      el.innerHTML = pushNotifications.slice(0, 60).map(n => `
+        <div class="glass-panel" style="padding:12px 14px; border-left:3px solid ${n.isBurst ? 'var(--amber)' : 'var(--cyan)'};">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+            <span style="font-weight:700; font-size:13px; color:var(--text-main);">${escapeHtml(n.title || 'Alert')} ${(n.burstCount || 1) > 1 ? `⚡ ${n.burstCount}x` : ''}</span>
+            <span style="font-size:11px; color:var(--text-muted);">${formatDate(n.timestamp)}</span>
+          </div>
+          <div style="font-size:12px; color:#cbd5e1; margin-bottom:6px;">${escapeHtml(n.message || '')}</div>
+          <span class="code-chip" style="font-size:10px;">${escapeHtml(n.targetType || 'ALL')}: ${escapeHtml(n.targetValue || 'ALL')}</span>
+        </div>
+      `).join('');
+    }
+
+    window.clearOldNotifications = async () => {
+      if (pushNotifications.length === 0) return;
+      if (!confirm(`Clear ${pushNotifications.length} notification records?`)) return;
+      try {
+        for (let i = 0; i < pushNotifications.length; i += 400) {
+          const batch = writeBatch(db);
+          pushNotifications.slice(i, i + 400).forEach(n => batch.delete(doc(db, 'push_notifications', n.id)));
+          await batch.commit();
+        }
+        showToast('Notification history cleared');
+      } catch (err) {
+        handleFirestoreError("Clear Notifications", err);
+      }
+    };
+
+    // Watch History
+    function renderWatchLogsTable() {
+      const q = (document.getElementById('search-watch')?.value || '').toLowerCase();
+      const tbody = document.getElementById('watch-table-body');
+      if (!tbody) return;
+
+      const filtered = watchLogs.filter(w =>
+        (w.lectureTitle || '').toLowerCase().includes(q) ||
+        (w.subjectName || '').toLowerCase().includes(q) ||
+        (w.chapterName || '').toLowerCase().includes(q) ||
+        (w.deviceModel || '').toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:30px; color:var(--text-muted);">No watch history recorded yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice(0, 150).map(w => {
+        const progress = Math.min(100, Math.max(0, w.progressPercent || 0));
+        return `
+          <tr>
+            <td style="font-size:12px; white-space:nowrap;">${formatDate(w.timestamp)}</td>
+            <td>
+              <div style="font-weight:700; color:var(--text-main);"><i class="fas fa-film" style="color:var(--cyan); margin-right:6px;"></i>${escapeHtml(w.lectureTitle || 'Lecture')}</div>
+              <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(w.subjectName || '')} ${w.chapterName ? '• ' + escapeHtml(w.chapterName) : ''}</div>
+            </td>
+            <td>
+              <div style="font-weight:600;">${escapeHtml(w.deviceModel || 'Android')}</div>
+              <div style="font-size:10.5px; font-family:'JetBrains Mono',monospace; color:var(--text-muted);">${escapeHtml((w.deviceId || '').slice(0, 12))}</div>
+            </td>
+            <td style="min-width:170px;">
+              <div style="font-size:11.5px; font-family:'JetBrains Mono',monospace;">${formatDurationSecs(w.currentTime)} / ${formatDurationSecs(w.duration)} (${progress}%)</div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${progress}%"></div></div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    window.renderWatchLogsTable = renderWatchLogsTable;
+
+    window.clearAllWatchLogs = async () => {
+      if (watchLogs.length === 0) return;
+      if (!confirm(`Clear all ${watchLogs.length} watch history logs?`)) return;
+      try {
+        for (let i = 0; i < watchLogs.length; i += 400) {
+          const batch = writeBatch(db);
+          watchLogs.slice(i, i + 400).forEach(w => batch.delete(doc(db, 'watch_logs', w.id)));
+          await batch.commit();
+        }
+        showToast('Watch history cleared');
+      } catch (err) {
+        handleFirestoreError("Clear Watch History", err);
+      }
+    };
+
+    // Broadcast & Maintenance & Cloud PIN
+    window.publishAnnouncementFromWeb = async () => {
+      const msg = document.getElementById('broadcast-input')?.value?.trim();
+      if (!msg) { showToast('Enter a broadcast message'); return; }
+      try {
+        const now = Date.now();
+        await setDoc(doc(db, 'announcements', 'latest_announcement'), {
+          message: msg,
+          author: 'Admin Web',
+          timestamp: now,
+          isActive: true
+        });
+        const notifRef = doc(collection(db, 'push_notifications'));
+        await setDoc(notifRef, {
+          id: notifRef.id,
+          title: '📢 StudyParcham Broadcast',
+          message: msg,
+          targetType: 'ALL',
+          targetValue: 'ALL',
+          author: 'Admin Broadcast',
+          timestamp: now,
+          isActive: true,
+          isBurst: false,
+          burstCount: 1
+        });
+        document.getElementById('broadcast-input').value = '';
+        showToast('Broadcast published & notification dispatched!');
+      } catch (err) {
+        handleFirestoreError("Broadcast", err);
+      }
+    };
+
+    window.clearAnnouncementFromWeb = () => {
+      setDoc(doc(db, 'announcements', 'latest_announcement'), { isActive: false }, { merge: true })
+        .then(() => showToast('Broadcast cleared'))
+        .catch(err => handleFirestoreError("Clear Broadcast", err));
+    };
+
+    window.toggleMaintenanceFromWeb = () => {
+      const next = !maintenanceActive;
+      const msg = document.getElementById('maintenance-msg-input')?.value?.trim();
+      setDoc(doc(db, 'system_config', 'maintenance_mode'), {
+        isActive: next,
+        message: msg || 'App is currently paused by Admin. Please check back shortly.',
+        updatedAt: Date.now()
+      }).then(() => showToast(next ? 'All student phones paused' : 'Student phones resumed'))
+        .catch(err => handleFirestoreError("Pause Control", err));
+    };
+
+    window.pushNewMasterPassword = () => {
+      const inp = document.getElementById('new-master-pass');
+      const pin = inp?.value?.trim() || '';
+      if (pin.length < 4) { showToast('PIN must be at least 4 characters'); return; }
+      setDoc(doc(db, 'system_config', 'admin_auth'), { pin, updatedAt: Date.now(), role: 'super_admin' })
+        .then(() => {
+          cloudAdminPin = pin;
+          localStorage.setItem('pw_admin_custom_pin', pin);
+          inp.value = '';
+          showToast('Cloud Admin PIN updated!');
+        })
+        .catch(err => handleFirestoreError("Update PIN", err));
+    };
+
+    window.fetchLatestGitHubRelease = async () => {
+      try {
+        const res = await fetch('https://api.github.com/repos/thefactwords09-sys/Creative-pw-/releases/latest');
+        if (!res.ok) throw new Error('GitHub status ' + res.status);
+        const rel = await res.json();
+        const m = String(rel.tag_name || '').match(/(\d+)\.(\d+)\.(\d+)/);
+        const code = m ? parseInt(m[3], 10) : 70;
+        const name = String(rel.tag_name || '').replace(/^v/i, '') || `1.0.${code}`;
+        const apk = (rel.assets || []).find(a => (a.name || '').toLowerCase().endsWith('.apk'));
+        document.getElementById('upd-code').value = code;
+        document.getElementById('upd-name').value = name;
+        if (apk?.browser_download_url) document.getElementById('upd-url').value = apk.browser_download_url;
+        showToast(`Loaded GitHub release ${rel.tag_name}`);
+      } catch (err) {
+        showToast('Could not fetch GitHub release: ' + err.message);
+      }
+    };
+
+    window.publishGlobalUpdateFromWeb = async () => {
+      const code = parseInt(document.getElementById('upd-code')?.value, 10) || 70;
+      const name = document.getElementById('upd-name')?.value?.trim() || `1.0.${code}`;
+      const downloadUrl = document.getElementById('upd-url')?.value?.trim() || 'https://github.com/thefactwords09-sys/Creative-pw-/releases/latest/download/CREATIVE-PW.apk';
+      const releaseNotes = document.getElementById('upd-notes')?.value?.trim() || '• Fixed video player & zero password lock\n• Faster performance on lower-spec Android\n• Optional Liquid Glass Player & UI Themes';
+      const isForceUpdate = document.getElementById('upd-force')?.checked || false;
+
+      try {
+        const now = Date.now();
+        await setDoc(doc(db, 'system_config', 'app_update'), {
+          latestVersionCode: code,
+          latestVersionName: name,
+          minSupportedVersionCode: isForceUpdate ? code : 0,
+          downloadUrl,
+          releaseNotes,
+          isForceUpdate,
+          updatedAt: now
+        }, { merge: true });
+
+        const notifRef = doc(collection(db, 'push_notifications'));
+        await setDoc(notifRef, {
+          id: notifRef.id,
+          title: `🚀 Global Update v${name} Available`,
+          message: 'Open StudyParcham app to install the latest update.',
+          targetType: 'ALL',
+          targetValue: 'ALL',
+          author: 'Global Update',
+          timestamp: now,
+          isActive: true,
+          isBurst: false,
+          burstCount: 1
+        });
+        showToast(`Global Update v${name} published to all phones!`);
+      } catch (err) {
+        handleFirestoreError('Global Update', err);
+      }
+    };
+
+    // Keyboard & Init
+    document.getElementById('master-password-input')?.addEventListener('input', e => {
+      enteredPin = e.target.value;
+      updatePinUI();
+      document.getElementById('auth-error').innerText = '';
+    });
+    document.getElementById('master-password-input')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); submitAdminPassword(); }
+    });
+
+    if (sessionStorage.getItem('pw_admin_authenticated') === 'true') {
+      document.getElementById('auth-gate').style.display = 'none';
+      startFirestoreListeners();
+    }
+  </script>
+</body>
+
+</html>
