@@ -1,0 +1,12 @@
+CREATIVE PW source patch notes
+
+Updated the default Admin PIN in the Android source, both included Admin HTML panels, and the unit test.
+Improved web push dispatch for ALL / DEVICE / PASSKEY targeting; failed dispatches now surface as errors rather than being silently reported as successful.
+Removed instructions that recommended public Firestore read/write rules. Keep Firestore and Storage rules restricted to authenticated admins / trusted server code.
+
+Important deployment requirements:
+1. The Admin PIN in a client-side HTML page or APK is not a secure authentication boundary. Anyone with the app/page source can inspect client code. Move admin operations behind Firebase Authentication + custom claims or a trusted backend before production use.
+2. If Firestore currently denies writes, the included client code cannot change Firebase Console rules. Configure authenticated admin-only Firestore rules in the Firebase project.
+3. The ZIP does not contain the student portal source hosted at pw.studyparcham.in. Batch favourites and the portal's social-link settings cannot be implemented in this ZIP; they require the actual portal website source/repository.
+4. APK deployment in this ZIP is based on GitHub Releases + Firestore update metadata; there is no direct APK file-upload UI/backend in the supplied source.
+5. No APK build is included. Build through the repository's GitHub Actions workflow or a working Android Gradle environment.
