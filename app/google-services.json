@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "999874056436",
+    "firebase_url": "https://creativepw-9225f-default-rtdb.firebaseio.com",
+    "project_id": "creativepw-9225f",
+    "storage_bucket": "creativepw-9225f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:999874056436:android:65d25bfb110bdea6dc0ea1",
+        "android_client_info": {
+          "package_name": "com.dhyan.pwmod"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnARGRc2u_KDidj00LMQArUU3nfgOYTs0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
